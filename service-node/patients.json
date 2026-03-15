@@ -1,0 +1,1909 @@
+[
+  {
+    "userId": "P-2026-001",
+    "id": 1,
+    "name": "Arun Singh",
+    "age": 54,
+    "condition": "Post-Surgery (Appendectomy)",
+    "risk": 68,
+    "lastCheckup": "2026-01-02",
+    "profile": {
+      "sex": "Male",
+      "surgery_type": "Laparoscopic appendectomy",
+      "surgery_date": "2025-12-26",
+      "discharge_date": "2025-12-28",
+      "day_post_op": 7,
+      "primary_doctor": "Dr. Neha Sharma",
+      "comorbidities": [
+        "Hypertension",
+        "Type 2 Diabetes"
+      ]
+    },
+    "overall_status": {
+      "current_risk_score": 68,
+      "current_band": "YELLOW",
+      "ai_flag": "Monitor closely – mild fever with wound changes on POD 7.",
+      "trend_summary": "Pain stable 5-6; temp gradually rising (37.2→37.9); wound redness mildly increased; 100% med compliance."
+    },
+    "daily_checkins": [
+      {
+        "day_post_op": 1,
+        "date": "2025-12-27",
+        "pain": 7,
+        "fever_celsius": 37.2,
+        "risk_score": 52,
+        "risk_band": "YELLOW",
+        "wound_status": "clean",
+        "meds_taken": true,
+        "activity": "bed_rest",
+        "mood": 3
+      },
+      {
+        "day_post_op": 2,
+        "date": "2025-12-28",
+        "pain": 6,
+        "fever_celsius": 37,
+        "risk_score": 48,
+        "risk_band": "GREEN",
+        "wound_status": "clean",
+        "meds_taken": true,
+        "activity": "short_walk",
+        "mood": 3
+      },
+      {
+        "day_post_op": 3,
+        "date": "2025-12-29",
+        "pain": 6,
+        "fever_celsius": 37.1,
+        "risk_score": 45,
+        "risk_band": "GREEN",
+        "wound_status": "clean",
+        "meds_taken": true,
+        "activity": "short_walk",
+        "mood": 4
+      },
+      {
+        "day_post_op": 4,
+        "date": "2025-12-30",
+        "pain": 5,
+        "fever_celsius": 37,
+        "risk_score": 43,
+        "risk_band": "GREEN",
+        "wound_status": "clean",
+        "meds_taken": true,
+        "activity": "moderate_walk",
+        "mood": 4
+      },
+      {
+        "day_post_op": 5,
+        "date": "2025-12-31",
+        "pain": 5,
+        "fever_celsius": 37.5,
+        "risk_score": 55,
+        "risk_band": "YELLOW",
+        "wound_status": "mild redness",
+        "meds_taken": true,
+        "activity": "normal",
+        "mood": 3
+      },
+      {
+        "day_post_op": 6,
+        "date": "2026-01-01",
+        "pain": 6,
+        "fever_celsius": 37.8,
+        "risk_score": 64,
+        "risk_band": "YELLOW",
+        "wound_status": "mild redness",
+        "meds_taken": true,
+        "activity": "reduced",
+        "mood": 2
+      },
+      {
+        "day_post_op": 7,
+        "date": "2026-01-02",
+        "pain": 5,
+        "fever_celsius": 37.9,
+        "risk_score": 68,
+        "risk_band": "YELLOW",
+        "wound_status": "redness + swelling",
+        "meds_taken": true,
+        "activity": "rest",
+        "mood": 3
+      }
+    ],
+    "today_aura": {
+      "summary": {
+        "pain_score": 5,
+        "fever_celsius": 37.9,
+        "wound_status": "mild redness, slight swelling, no visible pus",
+        "meds_taken": true,
+        "activity_level": "walking inside home",
+        "mood": 3
+      },
+      "transcript": [
+        {
+          "from": "AURA",
+          "time": "08:10",
+          "text": "Good morning Arun! How is your pain today on a scale of 0 to 10?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "08:10",
+          "text": "Around 5. Better than yesterday but still uncomfortable when I stand up."
+        },
+        {
+          "from": "AURA",
+          "time": "08:11",
+          "text": "Any fever, chills, or feeling unusually unwell today?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "08:11",
+          "text": "No chills. I felt a bit warm at night, last thermometer reading was 37.9."
+        },
+        {
+          "from": "AURA",
+          "time": "08:11",
+          "text": "How does your wound look? Any redness, swelling, or drainage?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "08:12",
+          "text": "A little red around the stitches and slightly puffy, but no pus or bad smell."
+        },
+        {
+          "from": "AURA",
+          "time": "08:12",
+          "text": "Are you taking your prescribed medicines on time?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "08:12",
+          "text": "Yes, all doses on schedule."
+        }
+      ],
+      "risk_analysis": {
+        "risk_score": 68,
+        "risk_band": "YELLOW",
+        "top_factors": [
+          {
+            "feature": "Fever 37.9°C",
+            "impact": "+18%"
+          },
+          {
+            "feature": "Pain 5/10 on POD 7",
+            "impact": "+15%"
+          },
+          {
+            "feature": "Mild wound redness + swelling",
+            "impact": "+12%"
+          },
+          {
+            "feature": "Good medication adherence",
+            "impact": "-10%"
+          }
+        ],
+        "nurse_action_hint": "Monitor today. Consider home visit if pain or redness increases by tomorrow."
+      }
+    },
+    "ai_insights": {
+      "risk_curve": [
+        52,
+        48,
+        45,
+        43,
+        55,
+        64,
+        68
+      ],
+      "model_breakdown": [
+        {
+          "feature": "Fever trend (37.0 → 37.9)",
+          "contribution": "+22%"
+        },
+        {
+          "feature": "Wound redness mild increase",
+          "contribution": "+15%"
+        },
+        {
+          "feature": "Pain plateau",
+          "contribution": "+12%"
+        },
+        {
+          "feature": "Good medication adherence",
+          "contribution": "-12%"
+        }
+      ],
+      "doctor_summary": "Mild upward trend in temperature and local wound changes on POD 6–7. No red-flag signs yet. Recommend close follow-up; consider tele-consult if symptoms worsen."
+    },
+    "aura_recent_chats": [
+      {
+        "date": "2026-01-02",
+        "messages": [
+          {
+            "from": "AURA",
+            "time": "08:10",
+            "text": "Good morning Arun! How is your pain today on a scale of 0 to 10?"
+          },
+          {
+            "from": "PATIENT",
+            "time": "08:10",
+            "text": "Around 5."
+          },
+          {
+            "from": "AURA",
+            "time": "08:11",
+            "text": "Any fever or chills?"
+          },
+          {
+            "from": "PATIENT",
+            "time": "08:11",
+            "text": "Thermometer showed 37.9 last night."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "userId": "P-2026-002",
+    "id": 2,
+    "name": "Priya Sharma",
+    "age": 42,
+    "condition": "Post-Surgery (Cholecystectomy)",
+    "risk": 32,
+    "lastCheckup": "2026-01-02",
+    "profile": {
+      "sex": "Female",
+      "surgery_type": "Laparoscopic cholecystectomy",
+      "surgery_date": "2025-12-28",
+      "discharge_date": "2025-12-29",
+      "day_post_op": 5,
+      "primary_doctor": "Dr. Rajesh Kumar"
+    },
+    "overall_status": {
+      "current_risk_score": 32,
+      "current_band": "GREEN",
+      "ai_flag": "Excellent recovery trajectory. Continue current monitoring.",
+      "trend_summary": "Pain steadily declining, consistently afebrile, normal wound healing."
+    },
+    "daily_checkins": [
+      {
+        "day_post_op": 1,
+        "date": "2025-12-29",
+        "pain": 6,
+        "fever_celsius": 37,
+        "risk_score": 42,
+        "risk_band": "YELLOW",
+        "wound_status": "clean",
+        "meds_taken": true,
+        "activity": "bed_rest",
+        "mood": 3
+      },
+      {
+        "day_post_op": 2,
+        "date": "2025-12-30",
+        "pain": 4,
+        "fever_celsius": 36.9,
+        "risk_score": 35,
+        "risk_band": "GREEN",
+        "wound_status": "clean",
+        "meds_taken": true,
+        "activity": "short_walk",
+        "mood": 4
+      },
+      {
+        "day_post_op": 3,
+        "date": "2025-12-31",
+        "pain": 3,
+        "fever_celsius": 36.8,
+        "risk_score": 28,
+        "risk_band": "GREEN",
+        "wound_status": "clean",
+        "meds_taken": true,
+        "activity": "short_walk",
+        "mood": 4
+      },
+      {
+        "day_post_op": 4,
+        "date": "2026-01-01",
+        "pain": 2,
+        "fever_celsius": 36.7,
+        "risk_score": 25,
+        "risk_band": "GREEN",
+        "wound_status": "clean",
+        "meds_taken": true,
+        "activity": "moderate_walk",
+        "mood": 5
+      },
+      {
+        "day_post_op": 5,
+        "date": "2026-01-02",
+        "pain": 2,
+        "fever_celsius": 36.8,
+        "risk_score": 32,
+        "risk_band": "GREEN",
+        "wound_status": "clean, healing well",
+        "meds_taken": true,
+        "activity": "normal",
+        "mood": 5
+      }
+    ],
+    "today_aura": {
+      "summary": {
+        "pain_score": 2,
+        "fever_celsius": 36.8,
+        "wound_status": "clean, no redness, edges closed",
+        "meds_taken": true,
+        "activity_level": "normal walking, cooking light meals",
+        "mood": 5
+      },
+      "transcript": [
+        {
+          "from": "AURA",
+          "time": "09:43",
+          "text": "Good morning Priya! How is your pain today on a scale of 0 to 10?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "09:43",
+          "text": "Just 2. Almost gone now."
+        },
+        {
+          "from": "AURA",
+          "time": "09:44",
+          "text": "Any fever, chills, or feeling unwell?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "09:44",
+          "text": "No fever, feeling normal. Thermometer showed 36.8."
+        },
+        {
+          "from": "AURA",
+          "time": "09:44",
+          "text": "How does your wound look?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "09:45",
+          "text": "Looks great! No redness, scars are closing nicely."
+        }
+      ],
+      "risk_analysis": {
+        "risk_score": 32,
+        "risk_band": "GREEN",
+        "top_factors": [
+          {
+            "feature": "Pain 2/10 POD 5",
+            "impact": "+5%"
+          },
+          {
+            "feature": "Afebrile 36.8°C",
+            "impact": "-15%"
+          },
+          {
+            "feature": "Normal wound healing",
+            "impact": "-20%"
+          },
+          {
+            "feature": "Full medication compliance",
+            "impact": "-12%"
+          }
+        ],
+        "nurse_action_hint": "Excellent recovery. Continue routine monitoring."
+      }
+    },
+    "ai_insights": {
+      "risk_curve": [
+        42,
+        35,
+        28,
+        25,
+        32
+      ],
+      "model_breakdown": [
+        {
+          "feature": "Steady pain decline",
+          "contribution": "-25%"
+        },
+        {
+          "feature": "Consistently afebrile",
+          "contribution": "-30%"
+        },
+        {
+          "feature": "Normal wound healing",
+          "contribution": "-25%"
+        }
+      ],
+      "doctor_summary": "Textbook uncomplicated recovery. No intervention needed. Ready for discharge from close monitoring in 2–3 days."
+    },
+    "aura_recent_chats": [
+      {
+        "date": "2026-01-02",
+        "messages": [
+          {
+            "from": "AURA",
+            "time": "09:43",
+            "text": "Good morning! How is your pain on a scale of 0 to 10?"
+          },
+          {
+            "from": "PATIENT",
+            "time": "09:43",
+            "text": "Just 2."
+          },
+          {
+            "from": "AURA",
+            "time": "09:44",
+            "text": "Great! Any fever or chills?"
+          },
+          {
+            "from": "PATIENT",
+            "time": "09:44",
+            "text": "No, feeling normal."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "userId": "P-2026-003",
+    "id": 3,
+    "name": "Rajesh Patel",
+    "age": 62,
+    "condition": "Post-Surgery (Hernia Repair)",
+    "risk": 55,
+    "lastCheckup": "2026-01-02",
+    "profile": {
+      "sex": "Male",
+      "surgery_type": "Open inguinal hernia repair",
+      "surgery_date": "2025-12-25",
+      "discharge_date": "2025-12-27",
+      "day_post_op": 8,
+      "primary_doctor": "Dr. Amit Desai"
+    },
+    "overall_status": {
+      "current_risk_score": 55,
+      "current_band": "YELLOW",
+      "ai_flag": "URGENT: Classic SSI pattern. High fever + wound discharge + missed medications. Recommend immediate evaluation.",
+      "trend_summary": "Rapid deterioration POD 6 onward. Textbook surgical site infection presentation.",
+      "doctor_note": "Wound improving, reducing priority"
+    },
+    "daily_checkins": [
+      {
+        "day_post_op": 1,
+        "date": "2025-12-27",
+        "pain": 5,
+        "fever_celsius": 37.1,
+        "risk_score": 45,
+        "risk_band": "GREEN",
+        "wound_status": "clean",
+        "meds_taken": true,
+        "activity": "bed_rest",
+        "mood": 4
+      },
+      {
+        "day_post_op": 2,
+        "date": "2025-12-28",
+        "pain": 4,
+        "fever_celsius": 37,
+        "risk_score": 40,
+        "risk_band": "GREEN",
+        "wound_status": "clean",
+        "meds_taken": true,
+        "activity": "bed_rest",
+        "mood": 4
+      },
+      {
+        "day_post_op": 4,
+        "date": "2025-12-30",
+        "pain": 4,
+        "fever_celsius": 37.2,
+        "risk_score": 42,
+        "risk_band": "GREEN",
+        "wound_status": "clean",
+        "meds_taken": true,
+        "activity": "short_walk",
+        "mood": 3
+      },
+      {
+        "day_post_op": 6,
+        "date": "2026-01-01",
+        "pain": 6,
+        "fever_celsius": 38,
+        "risk_score": 72,
+        "risk_band": "YELLOW",
+        "wound_status": "redness",
+        "meds_taken": false,
+        "activity": "reduced",
+        "mood": 2
+      },
+      {
+        "day_post_op": 7,
+        "date": "2026-01-02-early",
+        "pain": 7,
+        "fever_celsius": 38.4,
+        "risk_score": 78,
+        "risk_band": "RED",
+        "wound_status": "swollen, discharge",
+        "meds_taken": false,
+        "activity": "bedbound",
+        "mood": 1
+      },
+      {
+        "day_post_op": 8,
+        "date": "2026-01-02",
+        "pain": 8,
+        "fever_celsius": 38.7,
+        "risk_score": 82,
+        "risk_band": "RED",
+        "wound_status": "red, swollen, yellow discharge, foul smell",
+        "meds_taken": false,
+        "activity": "bedbound",
+        "mood": 1
+      }
+    ],
+    "today_aura": {
+      "summary": {
+        "pain_score": 8,
+        "fever_celsius": 38.7,
+        "wound_status": "red, swollen, yellow discharge, foul smell",
+        "meds_taken": false,
+        "activity_level": "bedbound, very uncomfortable",
+        "mood": 1
+      },
+      "transcript": [
+        {
+          "from": "AURA",
+          "time": "10:15",
+          "text": "Good morning Rajesh. How is your pain today on a scale of 0 to 10?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "10:15",
+          "text": "It's 8. I can barely stand. The wound is draining something yellow."
+        },
+        {
+          "from": "AURA",
+          "time": "10:16",
+          "text": "Are you having any fever or chills?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "10:16",
+          "text": "Yes, very hot. Thermometer says 38.7. I feel terrible."
+        },
+        {
+          "from": "AURA",
+          "time": "10:17",
+          "text": "This is important. Have you contacted your doctor about these symptoms?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "10:18",
+          "text": "Not yet, I was hoping it would get better but it's getting worse."
+        }
+      ],
+      "risk_analysis": {
+        "risk_score": 55,
+        "risk_band": "YELLOW",
+        "top_factors": [
+          {
+            "feature": "High fever 38.7°C",
+            "impact": "+35%"
+          },
+          {
+            "feature": "Severe pain 8/10",
+            "impact": "+25%"
+          },
+          {
+            "feature": "Purulent discharge + foul smell",
+            "impact": "+30%"
+          },
+          {
+            "feature": "Missed medications",
+            "impact": "+18%"
+          },
+          {
+            "feature": "Bedbound",
+            "impact": "+12%"
+          }
+        ],
+        "nurse_action_hint": "URGENT: Contact doctor immediately. Suspected surgical site infection. Home visit or hospital evaluation needed TODAY."
+      }
+    },
+    "ai_insights": {
+      "risk_curve": [
+        45,
+        40,
+        42,
+        72,
+        78,
+        82
+      ],
+      "model_breakdown": [
+        {
+          "feature": "High fever 38.7°C on POD 8",
+          "contribution": "+35%"
+        },
+        {
+          "feature": "Severe pain 8/10",
+          "contribution": "+25%"
+        },
+        {
+          "feature": "Purulent wound discharge",
+          "contribution": "+30%"
+        },
+        {
+          "feature": "Medication non-compliance",
+          "contribution": "+18%"
+        }
+      ],
+      "doctor_summary": "URGENT CASE: Classic SSI presentation with fever spike, severe pain, and purulent drainage. Recommend same-day evaluation. Order: blood culture, wound culture, imaging (ultrasound or CT). Consider IV antibiotics and possible OR intervention if abscess confirmed."
+    },
+    "aura_recent_chats": [
+      {
+        "date": "2026-01-02",
+        "messages": [
+          {
+            "from": "AURA",
+            "time": "10:15",
+            "text": "How is your pain today?"
+          },
+          {
+            "from": "PATIENT",
+            "time": "10:15",
+            "text": "8 out of 10. Wound is draining yellow stuff."
+          },
+          {
+            "from": "AURA",
+            "time": "10:16",
+            "text": "Any fever?"
+          },
+          {
+            "from": "PATIENT",
+            "time": "10:16",
+            "text": "38.7. I feel very sick."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "userId": "P-2026-004",
+    "id": 4,
+    "name": "Sunita Devi",
+    "age": 35,
+    "condition": "Post-Surgery (C-Section)",
+    "risk": 28,
+    "lastCheckup": "2026-01-02",
+    "profile": {
+      "sex": "Female",
+      "surgery_type": "Caesarean section",
+      "surgery_date": "2025-12-23",
+      "discharge_date": "2025-12-25",
+      "day_post_op": 10,
+      "primary_doctor": "Dr. Meera Nair"
+    },
+    "overall_status": {
+      "current_risk_score": 28,
+      "current_band": "GREEN",
+      "ai_flag": "Perfect recovery. Patient ready for routine postpartum care.",
+      "trend_summary": "Rapid pain resolution, no fever, excellent wound healing throughout."
+    },
+    "daily_checkins": [
+      {
+        "day_post_op": 1,
+        "date": "2025-12-25",
+        "pain": 5,
+        "fever_celsius": 37.2,
+        "risk_score": 38,
+        "risk_band": "GREEN",
+        "wound_status": "clean",
+        "meds_taken": true,
+        "activity": "bed_rest",
+        "mood": 4
+      },
+      {
+        "day_post_op": 3,
+        "date": "2025-12-27",
+        "pain": 3,
+        "fever_celsius": 36.8,
+        "risk_score": 22,
+        "risk_band": "GREEN",
+        "wound_status": "clean",
+        "meds_taken": true,
+        "activity": "short_walk",
+        "mood": 5
+      },
+      {
+        "day_post_op": 5,
+        "date": "2025-12-29",
+        "pain": 2,
+        "fever_celsius": 36.7,
+        "risk_score": 15,
+        "risk_band": "GREEN",
+        "wound_status": "clean",
+        "meds_taken": true,
+        "activity": "normal",
+        "mood": 5
+      },
+      {
+        "day_post_op": 7,
+        "date": "2025-12-31",
+        "pain": 1,
+        "fever_celsius": 36.6,
+        "risk_score": 12,
+        "risk_band": "GREEN",
+        "wound_status": "healing",
+        "meds_taken": true,
+        "activity": "normal",
+        "mood": 5
+      },
+      {
+        "day_post_op": 10,
+        "date": "2026-01-02",
+        "pain": 1,
+        "fever_celsius": 36.6,
+        "risk_score": 28,
+        "risk_band": "GREEN",
+        "wound_status": "fully healed",
+        "meds_taken": true,
+        "activity": "normal",
+        "mood": 5
+      }
+    ],
+    "today_aura": {
+      "summary": {
+        "pain_score": 1,
+        "fever_celsius": 36.6,
+        "wound_status": "fully healed, scar forming, no redness",
+        "meds_taken": true,
+        "activity_level": "normal with newborn care, light household",
+        "mood": 5
+      },
+      "transcript": [
+        {
+          "from": "AURA",
+          "time": "11:28",
+          "text": "Good morning Sunita! How is your pain today on a scale of 0 to 10?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "11:28",
+          "text": "Just 1. Feels almost normal now!"
+        },
+        {
+          "from": "AURA",
+          "time": "11:29",
+          "text": "Wonderful! Any fever or chills?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "11:29",
+          "text": "No, thermometer is 36.6. I'm doing great."
+        },
+        {
+          "from": "AURA",
+          "time": "11:30",
+          "text": "How is your incision? Any redness or drainage?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "11:30",
+          "text": "All healed. Just a scar forming. Very happy!"
+        }
+      ],
+      "risk_analysis": {
+        "risk_score": 28,
+        "risk_band": "GREEN",
+        "top_factors": [
+          {
+            "feature": "Minimal pain 1/10 POD 10",
+            "impact": "-8%"
+          },
+          {
+            "feature": "Normal temperature 36.6°C",
+            "impact": "-18%"
+          },
+          {
+            "feature": "Fully healed incision",
+            "impact": "-25%"
+          },
+          {
+            "feature": "Perfect medication compliance",
+            "impact": "-15%"
+          }
+        ],
+        "nurse_action_hint": "Excellent recovery. Patient ready for routine care. Can discharge from close monitoring."
+      }
+    },
+    "ai_insights": {
+      "risk_curve": [
+        38,
+        22,
+        15,
+        12,
+        28
+      ],
+      "model_breakdown": [
+        {
+          "feature": "Rapid pain decline",
+          "contribution": "-30%"
+        },
+        {
+          "feature": "Afebrile throughout",
+          "contribution": "-35%"
+        },
+        {
+          "feature": "Normal wound progression",
+          "contribution": "-30%"
+        }
+      ],
+      "doctor_summary": "Uncomplicated postoperative course. Patient progressing excellently. Can be discharged from close monitoring with routine postpartum and infant care instructions."
+    }
+  },
+  {
+    "userId": "P-2026-005",
+    "id": 5,
+    "name": "Vikram Reddy",
+    "age": 48,
+    "condition": "Post-Surgery (Hernia Repair)",
+    "risk": 55,
+    "lastCheckup": "2026-01-02",
+    "profile": {
+      "sex": "Male",
+      "surgery_type": "Laparoscopic hernia repair",
+      "surgery_date": "2025-12-29",
+      "discharge_date": "2025-12-30",
+      "day_post_op": 4,
+      "primary_doctor": "Dr. Sanjay Verma"
+    },
+    "overall_status": {
+      "current_risk_score": 55,
+      "current_band": "YELLOW",
+      "ai_flag": "High-risk case: Severe pain with medication non-compliance. Urgent nurse intervention needed.",
+      "trend_summary": "High pain from POD 1; worsening on POD 3-4 due to missed medications; temperature rising.",
+      "doctor_note": "Wound is healing well and pain is decreasing. Downgrading to yellow."
+    },
+    "daily_checkins": [
+      {
+        "day_post_op": 1,
+        "date": "2025-12-30",
+        "pain": 7,
+        "fever_celsius": 37.1,
+        "risk_score": 55,
+        "risk_band": "YELLOW",
+        "wound_status": "clean",
+        "meds_taken": true,
+        "activity": "bed_rest",
+        "mood": 3
+      },
+      {
+        "day_post_op": 2,
+        "date": "2025-12-31",
+        "pain": 6,
+        "fever_celsius": 37.2,
+        "risk_score": 50,
+        "risk_band": "YELLOW",
+        "wound_status": "mild swelling",
+        "meds_taken": true,
+        "activity": "bed_rest",
+        "mood": 3
+      },
+      {
+        "day_post_op": 3,
+        "date": "2026-01-01",
+        "pain": 8,
+        "fever_celsius": 37.5,
+        "risk_score": 68,
+        "risk_band": "YELLOW",
+        "wound_status": "swollen, tender",
+        "meds_taken": false,
+        "activity": "bedbound",
+        "mood": 2
+      },
+      {
+        "day_post_op": 4,
+        "date": "2026-01-02",
+        "pain": 9,
+        "fever_celsius": 37.8,
+        "risk_score": 75,
+        "risk_band": "RED",
+        "wound_status": "swollen, very tender, minimal visible redness",
+        "meds_taken": false,
+        "activity": "bedbound",
+        "mood": 2
+      }
+    ],
+    "today_aura": {
+      "summary": {
+        "pain_score": 9,
+        "fever_celsius": 37.8,
+        "wound_status": "swollen, very tender, minimal visible redness",
+        "meds_taken": false,
+        "activity_level": "bedbound, uncomfortable",
+        "mood": 2
+      },
+      "transcript": [
+        {
+          "from": "AURA",
+          "time": "12:10",
+          "text": "Good afternoon Vikram. How is your pain today?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:10",
+          "text": "9 out of 10! I can't move. This is terrible."
+        },
+        {
+          "from": "AURA",
+          "time": "12:11",
+          "text": "Any fever today?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:11",
+          "text": "Yes, felt hot. Thermometer showed 37.8."
+        },
+        {
+          "from": "AURA",
+          "time": "12:12",
+          "text": "Are you taking your pain medications and antibiotics as prescribed?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:12",
+          "text": "No, I forgot. I thought the pain would pass on its own."
+        },
+        {
+          "from": "AURA",
+          "time": "12:13",
+          "text": "It's really important to take your medications. Please start them now and contact your nurse or doctor immediately."
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:14",
+          "text": "Okay, I will. Sorry."
+        }
+      ],
+      "risk_analysis": {
+        "risk_score": 55,
+        "risk_band": "YELLOW",
+        "top_factors": [
+          {
+            "feature": "Severe pain 9/10 POD 4",
+            "impact": "+30%"
+          },
+          {
+            "feature": "Elevated fever 37.8°C",
+            "impact": "+20%"
+          },
+          {
+            "feature": "Significant swelling",
+            "impact": "+18%"
+          },
+          {
+            "feature": "MISSED MEDICATIONS x2 days",
+            "impact": "+35%"
+          },
+          {
+            "feature": "Bedbound status",
+            "impact": "+15%"
+          }
+        ],
+        "nurse_action_hint": "RED FLAG: Medication non-compliance + severe pain + fever. Urgent nurse visit or phone call today. May need escalation."
+      }
+    },
+    "ai_insights": {
+      "risk_curve": [
+        55,
+        50,
+        68,
+        75
+      ],
+      "model_breakdown": [
+        {
+          "feature": "Severe pain 9/10 POD 4",
+          "contribution": "+30%"
+        },
+        {
+          "feature": "Medication non-compliance",
+          "contribution": "+35%"
+        },
+        {
+          "feature": "Rising fever",
+          "contribution": "+20%"
+        },
+        {
+          "feature": "High pain trajectory worsening",
+          "contribution": "+25%"
+        }
+      ],
+      "doctor_summary": "High-risk case driven primarily by medication non-compliance and inadequate pain control. URGENT: Phone call to patient to reinforce medication importance, arrange nurse home visit today or tomorrow, consider stronger pain management plan. Risk of complications increasing if compliance not improved."
+    },
+    "aura_recent_chats": [
+      {
+        "date": "2026-01-02",
+        "messages": [
+          {
+            "from": "AURA",
+            "time": "12:10",
+            "text": "How is your pain?"
+          },
+          {
+            "from": "PATIENT",
+            "time": "12:10",
+            "text": "9 out of 10. Can't move."
+          },
+          {
+            "from": "AURA",
+            "time": "12:12",
+            "text": "Are you taking your medications?"
+          },
+          {
+            "from": "PATIENT",
+            "time": "12:12",
+            "text": "No, I forgot them."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "userId": "P-2026-006",
+    "id": 6,
+    "name": "Meera Joshi",
+    "age": 55,
+    "condition": "Post-Surgery (Hysterectomy)",
+    "risk": 72,
+    "lastCheckup": "2026-01-02",
+    "profile": {
+      "sex": "Female",
+      "surgery_type": "Hysterectomy",
+      "surgery_date": "2025-12-27",
+      "discharge_date": "2025-12-29",
+      "day_post_op": 6,
+      "primary_doctor": "Dr. Priya Singh"
+    },
+    "overall_status": {
+      "current_risk_score": 72,
+      "current_band": "YELLOW",
+      "ai_flag": "Watch closely: Minor wound dehiscence with serous drainage on POD 6. Likely superficial; monitor for infection.",
+      "trend_summary": "Stable pain POD 1-4; wound edges began separating POD 5; low-grade fever persistent; drainage remains clear."
+    },
+    "daily_checkins": [
+      {
+        "day_post_op": 1,
+        "date": "2025-12-29",
+        "pain": 6,
+        "fever_celsius": 37.2,
+        "risk_score": 48,
+        "risk_band": "GREEN",
+        "wound_status": "clean",
+        "meds_taken": true,
+        "activity": "bed_rest",
+        "mood": 3
+      },
+      {
+        "day_post_op": 2,
+        "date": "2025-12-30",
+        "pain": 5,
+        "fever_celsius": 37.3,
+        "risk_score": 45,
+        "risk_band": "GREEN",
+        "wound_status": "clean",
+        "meds_taken": true,
+        "activity": "short_walk",
+        "mood": 3
+      },
+      {
+        "day_post_op": 3,
+        "date": "2025-12-31",
+        "pain": 4,
+        "fever_celsius": 37.4,
+        "risk_score": 42,
+        "risk_band": "GREEN",
+        "wound_status": "clean",
+        "meds_taken": true,
+        "activity": "short_walk",
+        "mood": 4
+      },
+      {
+        "day_post_op": 4,
+        "date": "2026-01-01",
+        "pain": 4,
+        "fever_celsius": 37.2,
+        "risk_score": 40,
+        "risk_band": "GREEN",
+        "wound_status": "clean",
+        "meds_taken": true,
+        "activity": "normal",
+        "mood": 4
+      },
+      {
+        "day_post_op": 5,
+        "date": "2026-01-02-early",
+        "pain": 4,
+        "fever_celsius": 37.5,
+        "risk_score": 65,
+        "risk_band": "YELLOW",
+        "wound_status": "edges separating",
+        "meds_taken": true,
+        "activity": "limited",
+        "mood": 3
+      },
+      {
+        "day_post_op": 6,
+        "date": "2026-01-02",
+        "pain": 4,
+        "fever_celsius": 37.6,
+        "risk_score": 72,
+        "risk_band": "YELLOW",
+        "wound_status": "edges separating slightly, clear drainage, mild redness halo",
+        "meds_taken": true,
+        "activity": "limited walking with support",
+        "mood": 3
+      }
+    ],
+    "today_aura": {
+      "summary": {
+        "pain_score": 4,
+        "fever_celsius": 37.6,
+        "wound_status": "edges separating slightly, clear drainage, mild redness halo",
+        "meds_taken": true,
+        "activity_level": "limited walking with support",
+        "mood": 3
+      },
+      "transcript": [
+        {
+          "from": "AURA",
+          "time": "13:38",
+          "text": "Good afternoon Meera! How is your pain today on a scale of 0 to 10?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "13:38",
+          "text": "Around 4. Manageable with medicine."
+        },
+        {
+          "from": "AURA",
+          "time": "13:39",
+          "text": "Any fever, chills, or feeling unusual?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "13:39",
+          "text": "Slight warm feeling. Thermometer says 37.6."
+        },
+        {
+          "from": "AURA",
+          "time": "13:39",
+          "text": "How does your wound look today? Any changes?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "13:40",
+          "text": "The edges look a bit separated with clear fluid coming out. Little red around it."
+        }
+      ],
+      "risk_analysis": {
+        "risk_score": 72,
+        "risk_band": "YELLOW",
+        "top_factors": [
+          {
+            "feature": "Wound edge dehiscence",
+            "impact": "+22%"
+          },
+          {
+            "feature": "Clear serous drainage",
+            "impact": "+15%"
+          },
+          {
+            "feature": "Low-grade fever 37.6°C",
+            "impact": "+18%"
+          },
+          {
+            "feature": "Mild redness halo",
+            "impact": "+12%"
+          },
+          {
+            "feature": "Good medication compliance",
+            "impact": "-10%"
+          }
+        ],
+        "nurse_action_hint": "Schedule home visit today/tomorrow. Assess wound edges, may need reinforcement or dressing change. Monitor for infection signs."
+      }
+    },
+    "ai_insights": {
+      "risk_curve": [
+        48,
+        45,
+        42,
+        40,
+        65,
+        72
+      ],
+      "model_breakdown": [
+        {
+          "feature": "Minor wound dehiscence POD 5-6",
+          "contribution": "+22%"
+        },
+        {
+          "feature": "Serous drainage (low infection risk)",
+          "contribution": "+15%"
+        },
+        {
+          "feature": "Persistent low-grade fever",
+          "contribution": "+18%"
+        },
+        {
+          "feature": "Mild erythema halo",
+          "contribution": "+12%"
+        }
+      ],
+      "doctor_summary": "Minor superficial wound dehiscence with clear serous drainage. Likely self-limiting if managed properly. Recommend: nurse home visit for wound assessment and possible reinforcement; maintain current antibiotic cover; recheck in 2 days. If discharge becomes purulent or fever rises >38.5, escalate to evaluation."
+    },
+    "wound_photos": [
+      {
+        "date": "2026-01-02",
+        "day_post_op": 6,
+        "photo_url": "/demo/wound/P-2026-006-day6.jpg",
+        "ai_infection_risk": 35,
+        "ai_severity": "Mild",
+        "ai_findings": {
+          "redness_level_0_10": 3,
+          "swelling_level_0_10": 2,
+          "drainage": "Clear serous, minimal",
+          "edges": "Mildly separated, not gaping"
+        }
+      }
+    ]
+  },
+  {
+    "userId": "P-1773514710798",
+    "id": 1773514710814,
+    "name": "Ayush",
+    "age": 50,
+    "condition": "Knee Replacement",
+    "risk": 30,
+    "lastCheckup": "2026-03-14",
+    "profile": {
+      "sex": "Unknown",
+      "surgery_type": "Knee Replacement",
+      "surgery_date": "2026-03-14",
+      "discharge_date": "2026-03-14",
+      "day_post_op": 1,
+      "primary_doctor": "Unassigned"
+    },
+    "overall_status": {
+      "current_risk_score": 30,
+      "current_band": "GREEN",
+      "ai_flag": "URGENT: Severe pain (9/10) + fever + purulent wound discharge. Immediate evaluation needed.",
+      "trend_summary": "No prior data. Day 1 check-in shows high-risk symptoms."
+    },
+    "today_aura": {
+      "summary": {
+        "pain_score": 9,
+        "fever_celsius": 37.8,
+        "wound_status": "swollen, yellow + smelly discharge",
+        "meds_taken": false,
+        "activity_level": "Unknown",
+        "mood": 3
+      },
+      "transcript": [
+        {
+          "from": "AURA",
+          "time": "12:27 am",
+          "text": "Hello Ayush! I'm AURA, your recovery assistant. How is your pain today on a scale of 0 to 10?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:28 am",
+          "text": "9"
+        },
+        {
+          "from": "AURA",
+          "time": "12:28 am",
+          "text": "Is your temperature higher than usual?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:28 am",
+          "text": "yes"
+        },
+        {
+          "from": "AURA",
+          "time": "12:28 am",
+          "text": "Do you have a fever over 101°F?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:28 am",
+          "text": "no"
+        },
+        {
+          "from": "AURA",
+          "time": "12:28 am",
+          "text": "Is your wound red, swollen, or warm to the touch?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:29 am",
+          "text": "swollen"
+        },
+        {
+          "from": "AURA",
+          "time": "12:29 am",
+          "text": "Is there any discharge or fluid coming from the wound?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:29 am",
+          "text": "yes"
+        },
+        {
+          "from": "AURA",
+          "time": "12:29 am",
+          "text": "What color is the discharge?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:29 am",
+          "text": "yellow"
+        },
+        {
+          "from": "AURA",
+          "time": "12:29 am",
+          "text": "Is the yellow discharge thick and smelly?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:29 am",
+          "text": "yes"
+        },
+        {
+          "from": "AURA",
+          "time": "12:29 am",
+          "text": "Do you have a fever right now?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:29 am",
+          "text": "yes"
+        },
+        {
+          "from": "AURA",
+          "time": "12:29 am",
+          "text": "How high is your fever, what's your temperature?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:29 am",
+          "text": "100"
+        },
+        {
+          "from": "AURA",
+          "time": "12:29 am",
+          "text": "Is your wound red, swollen, or warm to the touch?"
+        }
+      ],
+      "risk_analysis": {
+        "risk_score": 30,
+        "risk_band": "GREEN",
+        "top_factors": [
+          {
+            "feature": "Pain 9/10",
+            "impact": "+36%"
+          },
+          {
+            "feature": "Fever 100°F (37.8°C)",
+            "impact": "+7%"
+          },
+          {
+            "feature": "Yellow discharge",
+            "impact": "+8%"
+          },
+          {
+            "feature": "Thick smelly discharge (confirmed)",
+            "impact": "+10%"
+          },
+          {
+            "feature": "Wound swollen",
+            "impact": "+4%"
+          }
+        ],
+        "nurse_action_hint": "URGENT: Patient shows critical symptoms — severe pain, fever, purulent wound discharge. Contact doctor immediately."
+      }
+    },
+    "daily_checkins": [],
+    "aura_recent_chats": [],
+    "escalated_to_doctor": false
+  },
+  {
+    "userId": "P-1773515324349",
+    "id": 1773515324363,
+    "name": "Ashish",
+    "age": 45,
+    "condition": "C-Section",
+    "risk": 76,
+    "lastCheckup": "2026-03-14",
+    "profile": {
+      "sex": "Unknown",
+      "surgery_type": "C-Section",
+      "surgery_date": "2026-03-14",
+      "discharge_date": "2026-03-14",
+      "day_post_op": 1,
+      "primary_doctor": "Unassigned"
+    },
+    "overall_status": {
+      "current_risk_score": 76,
+      "current_band": "RED",
+      "ai_flag": "New patient. Awaiting first check-in.",
+      "trend_summary": "No data yet."
+    },
+    "today_aura": {
+      "summary": {
+        "pain_score": 9,
+        "fever_celsius": 38.3,
+        "wound_status": "Pending Check-in",
+        "meds_taken": false,
+        "activity_level": "Unknown",
+        "mood": 3
+      },
+      "transcript": [
+        {
+          "from": "AURA",
+          "time": "12:37 am",
+          "text": "Hello Ashish! I'm AURA, your recovery assistant. How is your pain today on a scale of 0 to 10?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:38 am",
+          "text": "9"
+        },
+        {
+          "from": "AURA",
+          "time": "12:38 am",
+          "text": "Have you had a fever today?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:38 am",
+          "text": "yes"
+        },
+        {
+          "from": "AURA",
+          "time": "12:38 am",
+          "text": "How high was your temperature?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:38 am",
+          "text": "101"
+        },
+        {
+          "from": "AURA",
+          "time": "12:39 am",
+          "text": "Is your wound red, swollen, or warm to the touch?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:39 am",
+          "text": "red swollen"
+        },
+        {
+          "from": "AURA",
+          "time": "12:39 am",
+          "text": "Is there any discharge or pus coming from the wound?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:39 am",
+          "text": "yes"
+        },
+        {
+          "from": "AURA",
+          "time": "12:39 am",
+          "text": "What color is the discharge?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:39 am",
+          "text": "red"
+        },
+        {
+          "from": "AURA",
+          "time": "12:39 am",
+          "text": "This could be a warning sign. Does the discharge have a strong or unpleasant smell?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:39 am",
+          "text": "yes"
+        },
+        {
+          "from": "AURA",
+          "time": "12:39 am",
+          "text": "This is worth monitoring closely. What's your current temperature, do you have a fever?"
+        }
+      ],
+      "risk_analysis": {
+        "risk_score": 76,
+        "risk_band": "RED",
+        "top_factors": [
+          {
+            "feature": "Pain 9/10",
+            "impact": "+36%"
+          },
+          {
+            "feature": "Fever 38.3C (101F)",
+            "impact": "+8%"
+          },
+          {
+            "feature": "Wound: pus+smell confirmed",
+            "impact": "+11%"
+          },
+          {
+            "feature": "Wound: swollen+red",
+            "impact": "+8%"
+          }
+        ],
+        "nurse_action_hint": "URGENT: Patient shows critical symptoms. Contact doctor immediately."
+      }
+    },
+    "daily_checkins": [],
+    "aura_recent_chats": []
+  },
+  {
+    "userId": "P-1773516331684",
+    "id": 1773516331704,
+    "name": "kartik",
+    "age": 10,
+    "condition": "Laser",
+    "risk": 71,
+    "lastCheckup": "2026-03-14",
+    "profile": {
+      "sex": "Unknown",
+      "surgery_type": "Laser",
+      "surgery_date": "2026-03-14",
+      "discharge_date": "2026-03-14",
+      "day_post_op": 1,
+      "primary_doctor": "Unassigned"
+    },
+    "overall_status": {
+      "current_risk_score": 71,
+      "current_band": "RED",
+      "ai_flag": "New patient. Awaiting first check-in.",
+      "trend_summary": "No data yet."
+    },
+    "today_aura": {
+      "summary": {
+        "pain_score": 1,
+        "fever_celsius": 37,
+        "wound_status": "Pending Check-in",
+        "meds_taken": false,
+        "activity_level": "Unknown",
+        "mood": 3
+      },
+      "transcript": [
+        {
+          "from": "AURA",
+          "time": "12:55 am",
+          "text": "Hello kartik! I'm AURA, your recovery assistant. Let's start your check-in — how is your pain today on a scale of 0 to 10?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:55 am",
+          "text": "1"
+        },
+        {
+          "from": "AURA",
+          "time": "12:55 am",
+          "text": "That's great to hear the pain is low. Do you have a fever or feel warm/hot today?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:55 am",
+          "text": "no"
+        },
+        {
+          "from": "AURA",
+          "time": "12:55 am",
+          "text": "How does your wound look today, is it red, swollen, or draining any fluid?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:56 am",
+          "text": "nothing seems normal"
+        },
+        {
+          "from": "AURA",
+          "time": "12:56 am",
+          "text": "That's good to hear the wound seems normal. Are you taking your medications as prescribed by your doctor?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:56 am",
+          "text": "yes"
+        },
+        {
+          "from": "AURA",
+          "time": "12:56 am",
+          "text": "Have you noticed any increase in redness or swelling around the wound edges since yesterday?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:56 am",
+          "text": "no"
+        },
+        {
+          "from": "AURA",
+          "time": "12:56 am",
+          "text": "Is there any discharge or fluid coming from the wound, and if so, what color is it?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:56 am",
+          "text": "no"
+        },
+        {
+          "from": "AURA",
+          "time": "12:56 am",
+          "text": "Do you have a fever or feel warm to the touch, or have you checked your temperature recently?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "12:56 am",
+          "text": "no"
+        },
+        {
+          "from": "AURA",
+          "time": "12:56 am",
+          "text": "How is your pain level today, on a scale of 0 to 10?"
+        }
+      ],
+      "risk_analysis": {
+        "risk_score": 71,
+        "risk_band": "RED",
+        "top_factors": [
+          {
+            "feature": "Pain 1/10",
+            "impact": "+4%"
+          }
+        ],
+        "nurse_action_hint": "Routine monitoring. Patient appears stable."
+      }
+    },
+    "daily_checkins": [],
+    "aura_recent_chats": [],
+    "escalated_to_doctor": true
+  },
+  {
+    "userId": "P-1773521864158",
+    "id": 1773521864196,
+    "name": "her",
+    "age": 40,
+    "condition": "surgery",
+    "risk": 71,
+    "lastCheckup": "2026-03-14",
+    "profile": {
+      "sex": "Unknown",
+      "surgery_type": "surgery",
+      "surgery_date": "2026-03-14",
+      "discharge_date": "2026-03-14",
+      "day_post_op": 1,
+      "primary_doctor": "Unassigned"
+    },
+    "overall_status": {
+      "current_risk_score": 71,
+      "current_band": "RED",
+      "ai_flag": "New patient. Awaiting first check-in.",
+      "trend_summary": "No data yet."
+    },
+    "today_aura": {
+      "summary": {
+        "pain_score": 0,
+        "fever_celsius": 37,
+        "wound_status": "Pending Check-in",
+        "meds_taken": false,
+        "activity_level": "Unknown",
+        "mood": 3
+      },
+      "transcript": [
+        {
+          "from": "AURA",
+          "time": "02:27 am",
+          "text": "Hello her! I'm AURA, your recovery assistant. Let's start your check-in — how is your pain today on a scale of 0 to 10?"
+        }
+      ],
+      "risk_analysis": {
+        "risk_score": 71,
+        "risk_band": "RED",
+        "top_factors": [],
+        "nurse_action_hint": "New patient — await first AURA check-in."
+      }
+    },
+    "daily_checkins": [],
+    "aura_recent_chats": [],
+    "escalated_to_doctor": true
+  },
+  {
+    "userId": "P-1773527035070",
+    "id": 1773527035087,
+    "name": "3er",
+    "age": 56,
+    "condition": "ret",
+    "risk": 3,
+    "lastCheckup": "2026-03-14",
+    "profile": {
+      "sex": "Unknown",
+      "surgery_type": "ret",
+      "surgery_date": "2026-03-14",
+      "discharge_date": "2026-03-14",
+      "day_post_op": 1,
+      "primary_doctor": "Unassigned"
+    },
+    "overall_status": {
+      "current_risk_score": 3,
+      "current_band": "GREEN",
+      "ai_flag": "New patient. Awaiting first check-in.",
+      "trend_summary": "No data yet."
+    },
+    "today_aura": {
+      "summary": {
+        "pain_score": 0,
+        "fever_celsius": 37,
+        "wound_status": "Pending Check-in",
+        "meds_taken": false,
+        "activity_level": "Unknown",
+        "mood": 3
+      },
+      "transcript": [
+        {
+          "from": "AURA",
+          "time": "03:53 am",
+          "text": "Hello 3er! I'm AURA, your recovery assistant. Let's start your check-in — how is your pain today on a scale of 0 to 10?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "03:53 am",
+          "text": "hi"
+        },
+        {
+          "from": "AURA",
+          "time": "03:53 am",
+          "text": "How is your pain today on a scale of 0 to 10?"
+        }
+      ],
+      "risk_analysis": {
+        "risk_score": 3,
+        "risk_band": "GREEN",
+        "top_factors": [],
+        "nurse_action_hint": "Routine monitoring. Patient appears stable."
+      }
+    },
+    "daily_checkins": [],
+    "aura_recent_chats": []
+  },
+  {
+    "userId": "P-1773548009643",
+    "id": 1773548009684,
+    "name": "gaurav",
+    "age": 23,
+    "condition": "hip replacement",
+    "risk": 73,
+    "lastCheckup": "2026-03-15",
+    "profile": {
+      "sex": "Unknown",
+      "surgery_type": "hip replacement",
+      "surgery_date": "2026-03-15",
+      "discharge_date": "2026-03-15",
+      "day_post_op": 1,
+      "primary_doctor": "Unassigned"
+    },
+    "overall_status": {
+      "current_risk_score": 73,
+      "current_band": "RED",
+      "ai_flag": "New patient. Awaiting first check-in.",
+      "trend_summary": "No data yet."
+    },
+    "today_aura": {
+      "summary": {
+        "pain_score": 8,
+        "fever_celsius": 37,
+        "wound_status": "Pending Check-in",
+        "meds_taken": false,
+        "activity_level": "Unknown",
+        "mood": 3
+      },
+      "transcript": [
+        {
+          "from": "AURA",
+          "time": "09:43 am",
+          "text": "Hello gaurav! I'm AURA, your recovery assistant. Let's start your check-in — how is your pain today on a scale of 0 to 10?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "09:43 am",
+          "text": "very pain"
+        },
+        {
+          "from": "AURA",
+          "time": "09:43 am",
+          "text": "On a scale of 0 to 10, what number would you say your pain is?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "09:43 am",
+          "text": "8"
+        },
+        {
+          "from": "AURA",
+          "time": "09:43 am",
+          "text": "Do you have a fever or feel warm to the touch?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "09:43 am",
+          "text": "no"
+        },
+        {
+          "from": "AURA",
+          "time": "09:43 am",
+          "text": "Is your surgical wound red, swollen, or draining any fluid?"
+        },
+        {
+          "from": "PATIENT",
+          "time": "09:43 am",
+          "text": "yes red "
+        },
+        {
+          "from": "AURA",
+          "time": "09:43 am",
+          "text": "📸 Thank you for sharing. Based on your check-in (pain 8/10, temp 37°C), I'd like to see your wound to give you better guidance.\n\nCan you tap the 📎 paperclip button below and send a photo of the wound area? This helps me give you the most accurate advice."
+        },
+        {
+          "from": "AURA",
+          "time": "09:44 am",
+          "text": "[Image Analysis] Wound classification: Venous Wounds (AI Infection Risk: 73%, Confidence: 17.51%)."
+        },
+        {
+          "from": "AURA",
+          "time": "09:44 am",
+          "text": "🚨 *Check-in Complete* — Risk: HIGH (73%)\n\nBased on your pain (8/10), fever (37°C), and wound signs, your recovery needs immediate attention.\n\n👨‍⚕️ *Please contact your doctor TODAY* or visit the nearest clinic. Do not wait. Your care team has been notified."
+        }
+      ],
+      "risk_analysis": {
+        "risk_score": 73,
+        "risk_band": "RED",
+        "top_factors": [
+          {
+            "feature": "Pain 8/10",
+            "impact": "+32%"
+          },
+          {
+            "feature": "Wound: swollen (confirmed)",
+            "impact": "+4%"
+          },
+          {
+            "feature": "Wound:  red ",
+            "impact": "+3%"
+          }
+        ],
+        "nurse_action_hint": "Monitor closely. Consider home visit if symptoms worsen."
+      }
+    },
+    "daily_checkins": [],
+    "aura_recent_chats": [],
+    "wound_photos": [
+      {
+        "timestamp": "2026-03-15T04:14:53.847Z",
+        "dataUrl": "data:image/jpeg;base64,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",
+        "classification": "Venous Wounds",
+        "risk_score": 73,
+        "confidence": 17.51
+      }
+    ],
+    "escalated_to_doctor": true
+  }
+]

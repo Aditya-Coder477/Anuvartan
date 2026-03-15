@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button"
 import { clsx } from "clsx"
-import { Activity, AlertTriangle, Calendar, CheckCircle, ChevronRight, Image as ImageIcon, MessageSquare, TrendingUp } from "lucide-react"
+import { Activity, AlertTriangle, Calendar, CheckCircle, ChevronDown, ChevronRight, Image as ImageIcon, MessageSquare, Phone, TrendingDown, TrendingUp } from "lucide-react"
 import { useEffect, useState } from "react"
 
 type Patient = {
@@ -13,6 +13,7 @@ type Patient = {
     condition: string
     risk: number
     lastCheckup: string
+    escalated_to_doctor?: boolean
     // Detailed Profile (Optional)
     profile?: {
         sex: string,
@@ -45,16 +46,11 @@ type Patient = {
         risk_band: string
     }>,
     wound_photos?: Array<{
-        date: string,
-        day_post_op: number,
-        photo_url: string,
-        ai_infection_risk: number,
-        ai_severity: string,
-        ai_findings: {
-            redness_level_0_10: number,
-            swelling_level_0_10: number
-        },
-        notes?: string
+        timestamp: string,
+        dataUrl: string,
+        classification: string,
+        risk_score: number,
+        confidence: number
     }>,
     ai_insights?: {
         risk_curve: any[],
@@ -80,50 +76,96 @@ export function PatientTable() {
   const [patients, setPatients] = useState<Patient[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [selectedPatient, setSelectedPatient] = useState<Patient | null>(null)
+  // Doctor action state
+  const [showDowngradePanel, setShowDowngradePanel] = useState(false)
+  const [downgradeBand, setDowngradeBand] = useState<"YELLOW" | "GREEN">("YELLOW")
+  const [downgradeReason, setDowngradeReason] = useState("")
+  const [downgradeLoading, setDowngradeLoading] = useState(false)
+  const [downgradeSuccess, setDowngradeSuccess] = useState(false)
+  const [showContactPanel, setShowContactPanel] = useState(false)
 
   useEffect(() => {
     const fetchPatients = async () => {
       try {
         const res = await fetch("/api/doctor/patients")
         const data = await res.json()
-        // Filter for High Risk (70-100%) or Specific demo patients
-        // Ideally should filter by Risk >= 70, but we want to show Arun (Risk 68) for demo if he is below threshold?
-        // User said: "Doctor Filter: ... exclusively shows High Risk patients (Risk 70-100%)". 
-        // Arun is Risk 68. He might disappear! 
-        // Correction: The demo data says Risk 68. The user requirement says "Filter... 70-100%". 
-        // If I enforce 70 strictly, Arun (68) will be hidden. I will relax it slightly to >= 60 for now to ensure he appears, or just manually include "Arun".
-        // Show all patients for the demo, sorted by risk
-        // Show all patients for the demo, sorted by risk
         if (Array.isArray(data)) {
-            const sortedPatients = data.sort((a: Patient, b: Patient) => b.risk - a.risk)
-            setPatients(sortedPatients)
+            const redPatients = data
+              .filter((p: Patient) => p.risk > 70)
+              .sort((a: Patient, b: Patient) => b.risk - a.risk)
+            setPatients(redPatients)
         } else {
             console.error("Expected array from API, got:", data)
             setPatients([])
         }
-
       } catch (error) {
         console.error("Failed to fetch patients:", error)
       } finally {
         setIsLoading(false)
       }
     }
-
     fetchPatients()
   }, [])
 
+  // Reset action panels when a different patient is opened
+  const openPatient = (p: Patient) => {
+    setSelectedPatient(p)
+    setShowDowngradePanel(false)
+    setShowContactPanel(false)
+    setDowngradeSuccess(false)
+    setDowngradeReason("")
+    setDowngradeBand("YELLOW")
+  }
+
+  const handleDowngrade = async () => {
+    if (!selectedPatient?.userId) return
+    setDowngradeLoading(true)
+    try {
+      const res = await fetch("/api/patient/downgrade", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId: selectedPatient.userId, targetBand: downgradeBand, reason: downgradeReason }),
+      })
+      if (!res.ok) throw new Error("Downgrade failed")
+      const { patient: updated } = await res.json()
+      // Update local list — patient may drop off if no longer risk > 70
+      setPatients(prev =>
+        updated.risk > 70
+          ? prev.map(p => p.userId === updated.userId ? updated : p)
+          : prev.filter(p => p.userId !== updated.userId)
+      )
+      setSelectedPatient(updated)
+      setDowngradeSuccess(true)
+      setShowDowngradePanel(false)
+    } catch (err) {
+      console.error(err)
+    } finally {
+      setDowngradeLoading(false)
+    }
+  }
+
   return (
     <div className="w-full">
-      <div className="bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
+      {/* Section header */}
+      <div className="flex items-center gap-3 mb-3">
+        <h2 className="text-base font-bold text-slate-800">High Risk Patients</h2>
+        {patients.length > 0 && (
+          <span className="inline-flex items-center gap-1.5 bg-red-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">
+            <AlertTriangle className="w-3 h-3" />
+            {patients.length} RED
+          </span>
+        )}
+      </div>
+      <div className="bg-white rounded-lg shadow-sm border border-red-100 overflow-hidden">
         <table className="w-full text-left text-sm">
-          <thead className="bg-slate-50 border-b border-slate-200">
+          <thead className="bg-red-50 border-b border-red-100">
             <tr>
               <th className="p-4 font-semibold text-slate-700">Patient Name</th>
               <th className="p-4 font-semibold text-slate-700">Age</th>
               <th className="p-4 font-semibold text-slate-700">Condition</th>
-              <th className="p-4 font-semibold text-slate-700">Status</th>
+              <th className="p-4 font-semibold text-slate-700">Risk Score</th>
               <th className="p-4 font-semibold text-slate-700">Last Check-in</th>
-              <th className="p-4 font-semibold text-slate-700 text-right">Actions</th>
+              <th className="p-4 font-semibold text-slate-700 text-right">Full Report</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
@@ -132,17 +174,28 @@ export function PatientTable() {
                 <tr 
                   key={patient.userId || patient.id} 
                   className="hover:bg-slate-50 transition-colors cursor-pointer"
-                  onClick={() => setSelectedPatient(patient)}
+                  onClick={() => openPatient(patient)}
                 >
-                  <td className="p-4 font-medium text-slate-900">{patient.name}</td>
+                <td className="p-4 font-medium text-slate-900">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      {patient.name}
+                      {patient.escalated_to_doctor && (
+                        <span className="inline-flex items-center gap-1 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full animate-pulse">
+                          🔴 Nurse Escalated
+                        </span>
+                      )}
+                    </div>
+                  </td>
                   <td className="p-4 text-slate-600">{patient.age}</td>
                   <td className="p-4 text-slate-600">{patient.condition}</td>
                   <td className="p-4">
-                    <span className={clsx("inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium", 
-                        patient.risk > 70 ? "bg-red-100 text-red-700" : "bg-yellow-100 text-yellow-700")}>
-                      <AlertTriangle className="w-3 h-3" />
-                      {patient.risk > 70 ? 'High Risk' : 'Moderate Risk'} ({patient.risk}%)
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-700 border border-red-200">
+                        <AlertTriangle className="w-3 h-3" />
+                        HIGH RISK
+                      </span>
+                      <span className="text-sm font-bold text-red-700">{patient.risk}%</span>
+                    </div>
                   </td>
                   <td className="p-4 text-slate-600">{patient.lastCheckup}</td>
                   <td className="p-4 text-right">
@@ -158,7 +211,8 @@ export function PatientTable() {
                   <td colSpan={6} className="p-8 text-center text-slate-500">
                     <div className="flex flex-col items-center gap-2">
                        <CheckCircle className="w-8 h-8 text-green-500" />
-                       <p>No high priority patients found.</p>
+                       <p className="font-medium">No high-risk (Red) patients right now.</p>
+                       <p className="text-xs text-slate-400">Only patients with risk score &gt; 70 appear here.</p>
                     </div>
                   </td>
                 </tr>
@@ -296,32 +350,48 @@ export function PatientTable() {
                                         <ImageIcon className="w-4 h-4 text-purple-600" /> Wound Analysis
                                     </h3>
                                 </div>
-                                <div className="p-4 grid grid-cols-2 gap-4">
-                                    {selectedPatient.wound_photos?.map((photo, idx) => (
-                                        <div key={idx} className="space-y-2">
-                                            <div className="aspect-video bg-slate-100 rounded-lg flex items-center justify-center border border-slate-200 relative overflow-hidden group">
-                                                <span className="text-xs text-slate-400">Image: {photo.date}</span>
-                                                {/* In real app, render <img src={photo.photo_url} /> */}
-                                                <div className="absolute inset-0 bg-black/50 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-xs font-medium">
-                                                    View Full Resolution
+                                <div className="p-4">
+                                    {selectedPatient.wound_photos && selectedPatient.wound_photos.length > 0 ? (
+                                        <div className="grid grid-cols-2 gap-4">
+                                            {selectedPatient.wound_photos.map((photo, idx) => (
+                                                <div key={idx} className="space-y-2">
+                                                    <div className="relative group rounded-lg overflow-hidden border border-slate-200 aspect-video bg-slate-100">
+                                                        <img
+                                                            src={photo.dataUrl}
+                                                            alt={`Wound ${idx + 1}`}
+                                                            className="w-full h-full object-cover"
+                                                        />
+                                                        <div className="absolute inset-0 bg-black/60 text-white flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-xs font-medium p-2 text-center gap-1">
+                                                            <span>{photo.classification}</span>
+                                                            <span className="text-slate-300">{new Date(photo.timestamp).toLocaleDateString()}</span>
+                                                        </div>
+                                                    </div>
+                                                    <div className="text-xs space-y-1">
+                                                        <div className="flex justify-between font-medium">
+                                                            <span>Classification:</span>
+                                                            <span className="text-slate-700">{photo.classification}</span>
+                                                        </div>
+                                                        <div className="flex justify-between font-medium">
+                                                            <span>AI Risk:</span>
+                                                            <span className={photo.risk_score > 70 ? "text-red-600" : photo.risk_score > 40 ? "text-amber-600" : "text-green-600"}>
+                                                                {photo.risk_score}%
+                                                            </span>
+                                                        </div>
+                                                        <div className="flex justify-between text-slate-500">
+                                                            <span>Confidence:</span>
+                                                            <span>{photo.confidence}%</span>
+                                                        </div>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                            <div className="text-xs space-y-1">
-                                                <div className="flex justify-between font-medium">
-                                                    <span>Infection Risk:</span>
-                                                    <span className={photo.ai_infection_risk > 30 ? "text-orange-600" : "text-green-600"}>{photo.ai_infection_risk}% ({photo.ai_severity})</span>
-                                                </div>
-                                                <p className="text-slate-500 leading-tight">
-                                                    Redness: {photo.ai_findings.redness_level_0_10}/10, Swelling: {photo.ai_findings.swelling_level_0_10}/10
-                                                </p>
-                                                {photo.notes && (
-                                                    <p className="text-xs text-slate-400 italic">
-                                                        "{photo.notes}"
-                                                    </p>
-                                                )}
-                                            </div>
+                                            ))}
                                         </div>
-                                    ))}
+                                    ) : (
+                                        <div className="flex flex-col items-center justify-center py-8 text-center text-slate-400">
+                                            <ImageIcon className="w-10 h-10 mb-2 opacity-30" />
+                                            <p className="text-sm font-medium">No wound photos yet</p>
+                                            <p className="text-xs mt-1 max-w-[180px]">Photos appear here when the patient uploads via AURA chatbot</p>
+                                        </div>
+                                    )}
                                 </div>
                             </div>
                             
@@ -350,23 +420,147 @@ export function PatientTable() {
                             </div>
                         </div>
 
-                         {/* 4. Doctor Summary & Actions */}
-                         <div className="bg-blue-50 border border-blue-100 rounded-xl p-4">
-                             <h3 className="font-bold text-blue-900 mb-2">AI Clinical Recommendation</h3>
-                             <p className="text-blue-800 text-sm leading-relaxed mb-4">
-                                 {selectedPatient.ai_insights?.doctor_summary}
+                         {/* 4. Doctor Actions */}
+                         <div className="space-y-3">
+                           {/* AI Recommendation */}
+                           <div className="bg-blue-50 border border-blue-100 rounded-xl p-4">
+                             <h3 className="font-bold text-blue-900 mb-1">AI Clinical Recommendation</h3>
+                             <p className="text-blue-800 text-sm leading-relaxed">
+                               {selectedPatient.ai_insights?.doctor_summary}
                              </p>
-                             <div className="flex gap-3">
-                                 <Button className="bg-blue-600 hover:bg-blue-700 text-white shadow-sm">
-                                     Approve Home Nurse Visit
+                           </div>
+
+                           {/* Action row */}
+                           <div className="flex flex-wrap gap-3">
+                             {/* ── Reduce Severity ── */}
+                             <Button
+                               onClick={() => { setShowDowngradePanel(v => !v); setShowContactPanel(false) }}
+                               variant="outline"
+                               className="flex items-center gap-2 border-amber-300 text-amber-700 hover:bg-amber-50"
+                             >
+                               <TrendingDown className="w-4 h-4" />
+                               Reduce Severity
+                               <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showDowngradePanel ? "rotate-180" : ""}`} />
+                             </Button>
+
+                             {/* ── Contact Patient ── */}
+                             <Button
+                               onClick={() => { setShowContactPanel(v => !v); setShowDowngradePanel(false) }}
+                               variant="outline"
+                               className="flex items-center gap-2 border-emerald-300 text-emerald-700 hover:bg-emerald-50"
+                             >
+                               <Phone className="w-4 h-4" />
+                               Contact Patient
+                               <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showContactPanel ? "rotate-180" : ""}`} />
+                             </Button>
+
+                             <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+                               Approve Nurse Visit
+                             </Button>
+                             <Button variant="ghost" className="text-slate-600">
+                               Mark as Reviewed
+                             </Button>
+                           </div>
+
+                           {/* ── Downgrade Panel ── */}
+                           {showDowngradePanel && (
+                             <div className="border border-amber-200 bg-amber-50/60 rounded-xl p-4 space-y-3 animate-in fade-in slide-in-from-top-2 duration-200">
+                               <p className="text-sm font-semibold text-amber-800 flex items-center gap-2">
+                                 <TrendingDown className="w-4 h-4" /> Downgrade severity for {selectedPatient.name}
+                               </p>
+                               <div className="flex gap-3">
+                                 <button
+                                   onClick={() => setDowngradeBand("YELLOW")}
+                                   className={`flex-1 py-2 rounded-lg border text-sm font-semibold transition-colors ${
+                                     downgradeBand === "YELLOW"
+                                       ? "bg-amber-500 text-white border-amber-500"
+                                       : "bg-white text-amber-700 border-amber-300 hover:bg-amber-100"
+                                   }`}
+                                 >
+                                   🟡 Medium Risk (YELLOW)
+                                 </button>
+                                 <button
+                                   onClick={() => setDowngradeBand("GREEN")}
+                                   className={`flex-1 py-2 rounded-lg border text-sm font-semibold transition-colors ${
+                                     downgradeBand === "GREEN"
+                                       ? "bg-emerald-500 text-white border-emerald-500"
+                                       : "bg-white text-emerald-700 border-emerald-300 hover:bg-emerald-100"
+                                   }`}
+                                 >
+                                   🟢 Low Risk (GREEN)
+                                 </button>
+                               </div>
+                               <textarea
+                                 rows={2}
+                                 placeholder="Reason for downgrade (optional)…"
+                                 value={downgradeReason}
+                                 onChange={e => setDowngradeReason(e.target.value)}
+                                 className="w-full text-sm border border-amber-200 rounded-lg px-3 py-2 bg-white resize-none focus:outline-none focus:ring-2 focus:ring-amber-300"
+                               />
+                               <div className="flex gap-2">
+                                 <Button
+                                   onClick={handleDowngrade}
+                                   disabled={downgradeLoading}
+                                   className="bg-amber-500 hover:bg-amber-600 text-white"
+                                 >
+                                   {downgradeLoading ? "Saving…" : "Confirm Downgrade"}
                                  </Button>
-                                 <Button variant="outline" className="border-blue-200 text-blue-700 hover:bg-blue-100">
-                                     Schedule Tele-Consult
-                                 </Button>
-                                 <Button variant="ghost" className="text-slate-600">
-                                     Mark as Reviewed
-                                 </Button>
+                                 <Button variant="ghost" onClick={() => setShowDowngradePanel(false)}>Cancel</Button>
+                               </div>
                              </div>
+                           )}
+
+                           {/* ── Downgrade success banner ── */}
+                           {downgradeSuccess && (
+                             <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3 text-emerald-800 text-sm font-medium animate-in fade-in duration-300">
+                               <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+                               Case severity updated. Patient moved to {selectedPatient.overall_status?.current_band || downgradeBand} band.
+                             </div>
+                           )}
+
+                           {/* ── Contact Panel ── */}
+                           {showContactPanel && (
+                             <div className="border border-emerald-200 bg-emerald-50/60 rounded-xl p-4 space-y-3 animate-in fade-in slide-in-from-top-2 duration-200">
+                               <p className="text-sm font-semibold text-emerald-800 flex items-center gap-2">
+                                 <Phone className="w-4 h-4" /> Contact {selectedPatient.name}
+                               </p>
+                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                 {selectedPatient.profile?.phone ? (
+                                   <a
+                                     href={`tel:${selectedPatient.profile.phone}`}
+                                     className="flex items-center gap-3 bg-white border border-emerald-200 rounded-lg px-4 py-3 hover:bg-emerald-50 transition-colors"
+                                   >
+                                     <div className="w-9 h-9 bg-emerald-100 rounded-full flex items-center justify-center">
+                                       <Phone className="w-4 h-4 text-emerald-600" />
+                                     </div>
+                                     <div>
+                                       <p className="text-xs text-slate-500">Patient Phone</p>
+                                       <p className="text-sm font-bold text-slate-800">{selectedPatient.profile.phone}</p>
+                                     </div>
+                                   </a>
+                                 ) : (
+                                   <div className="flex items-center gap-3 bg-white border border-slate-200 rounded-lg px-4 py-3">
+                                     <div className="w-9 h-9 bg-slate-100 rounded-full flex items-center justify-center">
+                                       <Phone className="w-4 h-4 text-slate-400" />
+                                     </div>
+                                     <div>
+                                       <p className="text-xs text-slate-500">Patient Phone</p>
+                                       <p className="text-sm text-slate-400 italic">Not on record</p>
+                                     </div>
+                                   </div>
+                                 )}
+                                 <div className="flex items-center gap-3 bg-white border border-slate-200 rounded-lg px-4 py-3">
+                                   <div className="w-9 h-9 bg-blue-100 rounded-full flex items-center justify-center">
+                                     <MessageSquare className="w-4 h-4 text-blue-600" />
+                                   </div>
+                                   <div>
+                                     <p className="text-xs text-slate-500">Assigned Nurse</p>
+                                     <p className="text-sm font-bold text-slate-800">{selectedPatient.profile?.assigned_nurse || "—"}</p>
+                                   </div>
+                                 </div>
+                               </div>
+                             </div>
+                           )}
                          </div>
 
                     </div>

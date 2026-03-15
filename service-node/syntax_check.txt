@@ -1,0 +1,9 @@
+C:\Users\ADRAJ\Downloads\Anuvartan - Copy\service-node\index.js:550
+        const WOUND_KEYWORDS = /\b(wound|incision|suture|stitch|redness|swelling|swollen|discharge|pus|draining|bleeding|bruise|bruising|cut|sore|inflamed|infection|infected|scab|blister|separation|opening|gap)\b/i;
+              ^
+
+SyntaxError: Identifier 'WOUND_KEYWORDS' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1472:18)
+    at checkSyntax (node:internal/main/check_syntax:78:3)
+
+Node.js v20.19.4

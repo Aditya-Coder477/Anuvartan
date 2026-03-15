@@ -1,17 +1,30 @@
 import os
-os.environ["TF_USE_LEGACY_KERAS"] = "1"
 os.environ["TF_ENABLE_ONEDNN_OPTS"] = "0"
 
 from fastapi import FastAPI, UploadFile, File
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import uvicorn
-import tensorflow as tf
-from tensorflow.keras.models import load_model
-from tensorflow.keras.preprocessing import image
 import numpy as np
 from PIL import Image
 import io
-import os
+
+# Use lightweight tflite-runtime only — avoids pulling in TensorFlow's
+# protobuf dependency which clashes with the installed protobuf version.
+# Try tensorflow.lite first (works on Python 3.11 Windows via full tensorflow package)
+# Fall back to tflite_runtime (works on Linux/older Python)
+Interpreter = None
+try:
+    from tensorflow.lite.python.interpreter import Interpreter
+    print("Using tensorflow.lite interpreter")
+except Exception:
+    try:
+        import tflite_runtime.interpreter as tflite
+        Interpreter = tflite.Interpreter
+        print("Using tflite-runtime")
+    except Exception:
+        print("No TFLite backend found. Model inference will use mock responses.")
+
 
 app = FastAPI()
 
@@ -29,8 +42,10 @@ CLASS_NAMES = [
 
 try:
     if os.path.exists(MODEL_PATH):
+        if Interpreter is None:
+            raise RuntimeError("No TFLite backend available")
         print(f"Loading TFLite model from {MODEL_PATH}...")
-        interpreter = tf.lite.Interpreter(model_path=MODEL_PATH)
+        interpreter = Interpreter(model_path=MODEL_PATH)
         interpreter.allocate_tensors()
         
         input_details = interpreter.get_input_details()
@@ -50,7 +65,7 @@ def prepare_image(image_bytes):
     img = Image.open(io.BytesIO(image_bytes))
     img = img.convert('RGB')
     img = img.resize((224, 224))
-    img_array = image.img_to_array(img)
+    img_array = np.array(img, dtype=np.float32)
     img_array = np.expand_dims(img_array, axis=0)
     img_array = img_array / 255.0
     return img_array

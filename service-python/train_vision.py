@@ -9,7 +9,7 @@ import os
 # Dataset Path
 # Dataset Path - Adjusted for new folder structure
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(SCRIPT_DIR, "Wound Detection (ResNet50)")
+DATA_DIR = os.path.join(SCRIPT_DIR, "dataset", "Wound Detection (ResNet50)")
 IMG_SIZE = (224, 224)
 BATCH_SIZE = 32
 EPOCHS = 5
